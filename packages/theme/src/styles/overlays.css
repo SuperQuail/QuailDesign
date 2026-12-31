@@ -1,0 +1,255 @@
+/* NeoDesign HUD — overlays and floating feedback. Portals live under <body>;
+   variables still reach them because NeoThemeProvider mirrors them onto <html>. */
+
+/* ============================== Modal ============================== */
+html[data-neo-theme] .ant-modal-root .ant-modal-mask {
+  background: rgba(3, 3, 3, 0.78);
+  backdrop-filter: blur(3px);
+}
+html[data-neo-theme] .ant-modal-root .ant-modal .ant-modal-container {
+  padding: 24px;
+  color: var(--neo-fg);
+  background-color: #0c0c0c;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.008) 34%, rgba(255, 255, 255, 0) 100%);
+  border: 1px solid var(--neo-line);
+  border-radius: 0;
+  box-shadow: 0 36px 100px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(255, 255, 255, 0.035), 0 0 48px var(--neo-accent-faint);
+  font-family: var(--neo-font-family);
+}
+html[data-neo-theme] .ant-modal-root .ant-modal .ant-modal-header {
+  margin-bottom: 12px;
+  background: transparent;
+}
+html[data-neo-theme] .ant-modal-root .ant-modal .ant-modal-title {
+  color: #f5f5f5;
+  font-family: var(--neo-font-family);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+html[data-neo-theme] .ant-modal-root .ant-modal .ant-modal-body {
+  color: var(--neo-fg-muted);
+  font-family: var(--neo-font-family);
+  font-size: 13px;
+  line-height: 1.7;
+}
+html[data-neo-theme] .ant-modal-root .ant-modal .ant-modal-close {
+  top: 16px;
+  inset-inline-end: 16px;
+  width: 32px;
+  height: 32px;
+  color: var(--neo-fg-faint);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+  transition: color var(--neo-dur-fast) ease, background-color var(--neo-dur-fast) ease, border-color var(--neo-dur-fast) ease;
+}
+html[data-neo-theme] .ant-modal-root .ant-modal .ant-modal-close:hover {
+  color: var(--neo-accent);
+  background: var(--neo-accent-faint);
+  border-color: var(--neo-accent-line);
+}
+html[data-neo-theme] .ant-modal-root .ant-modal .ant-modal-footer {
+  margin-top: 24px;
+  background: transparent;
+}
+html[data-neo-theme] .ant-modal-root .ant-modal .ant-modal-footer .ant-btn + .ant-btn {
+  margin-inline-start: 10px;
+}
+@supports (corner-shape: bevel) {
+  html[data-neo-theme] .ant-modal-root .ant-modal .ant-modal-container {
+    border-radius: var(--neo-cut-lg) 0 var(--neo-cut-lg) 0;
+    corner-shape: bevel;
+  }
+}
+
+/* ============================== Tooltip ============================== */
+html[data-neo-theme] .ant-tooltip .ant-tooltip-container,
+html[data-neo-theme] .ant-tooltip .ant-tooltip-inner {
+  min-height: 0;
+  padding: 8px 11px;
+  color: var(--neo-fg);
+  background-color: #181818;
+  border: 1px solid var(--neo-line);
+  border-radius: 0;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.62), 0 0 18px var(--neo-accent-faint);
+  font-family: var(--neo-font-family);
+  font-size: 12px;
+  line-height: 1.5;
+}
+html[data-neo-theme] .ant-tooltip .ant-tooltip-arrow {
+  display: none;
+}
+@supports (corner-shape: bevel) {
+  html[data-neo-theme] .ant-tooltip .ant-tooltip-container,
+  html[data-neo-theme] .ant-tooltip .ant-tooltip-inner {
+    border-radius: 4px 0 4px 0;
+    corner-shape: bevel;
+  }
+}
+
+/* ============================== Dropdown / Menu ============================== */
+html[data-neo-theme] .ant-dropdown .ant-dropdown-menu {
+  min-width: 208px;
+  padding: 8px;
+  background: #0f0f0f;
+  border: 1px solid var(--neo-line);
+  border-radius: 0;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.03), 0 0 28px var(--neo-accent-faint);
+  font-family: var(--neo-font-family);
+}
+html[data-neo-theme] .ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item {
+  padding: 8px 12px;
+  color: var(--neo-fg-muted);
+  border-radius: 0;
+  font-family: var(--neo-font-family);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  transition: background-color var(--neo-dur-fast) ease, color var(--neo-dur-fast) ease, box-shadow var(--neo-dur-fast) ease;
+}
+html[data-neo-theme] .ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item:not(.ant-dropdown-menu-item-disabled):hover {
+  color: var(--neo-fg);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 2px 0 0 var(--neo-accent);
+}
+html[data-neo-theme] .ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item.ant-dropdown-menu-item-danger {
+  color: #ff6b63;
+}
+html[data-neo-theme] .ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item.ant-dropdown-menu-item-danger:not(.ant-dropdown-menu-item-disabled):hover {
+  color: #ff8a82;
+  background: color-mix(in srgb, var(--neo-danger) 13%, transparent);
+  box-shadow: inset 2px 0 0 var(--neo-danger);
+}
+html[data-neo-theme] .ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item.ant-dropdown-menu-item-disabled {
+  color: var(--neo-fg-disabled);
+  background: transparent;
+}
+html[data-neo-theme] .ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item-divider {
+  margin: 6px 4px;
+  background: var(--neo-line-soft);
+}
+@supports (corner-shape: bevel) {
+  html[data-neo-theme] .ant-dropdown .ant-dropdown-menu {
+    border-radius: var(--neo-cut-sm) 0 var(--neo-cut-sm) 0;
+    corner-shape: bevel;
+  }
+}
+
+/* ============================== Select dropdown ============================== */
+html[data-neo-theme] .ant-select-dropdown.ant-select-dropdown {
+  padding: 6px;
+  background: #0f0f0f;
+  border: 1px solid var(--neo-line);
+  border-radius: 0;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.03), 0 0 28px var(--neo-accent-faint);
+  font-family: var(--neo-font-family);
+}
+html[data-neo-theme] .ant-select-dropdown.ant-select-dropdown .ant-select-item {
+  border-radius: 0;
+  color: var(--neo-fg-muted);
+  font-family: var(--neo-font-family);
+  font-size: 13px;
+  line-height: 1.45;
+}
+html[data-neo-theme] .ant-select-dropdown.ant-select-dropdown .ant-select-item-option {
+  padding: 8px 12px;
+  border-radius: 0;
+}
+html[data-neo-theme] .ant-select-dropdown.ant-select-dropdown .ant-select-item-option-active:not(.ant-select-item-option-disabled),
+html[data-neo-theme] .ant-select-dropdown.ant-select-dropdown .ant-select-item-option:hover:not(.ant-select-item-option-disabled) {
+  color: var(--neo-fg);
+  background: rgba(255, 255, 255, 0.06);
+}
+html[data-neo-theme] .ant-select-dropdown.ant-select-dropdown .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+  color: #ffffff;
+  background: var(--neo-accent-dim);
+  font-weight: 600;
+}
+html[data-neo-theme] .ant-select-dropdown.ant-select-dropdown .ant-select-item-option-state {
+  color: var(--neo-accent);
+}
+html[data-neo-theme] .ant-select-dropdown.ant-select-dropdown .ant-select-item-option-disabled {
+  color: var(--neo-fg-disabled);
+  background: transparent;
+}
+html[data-neo-theme] .ant-select-dropdown.ant-select-dropdown .rc-virtual-list-holder::-webkit-scrollbar { width: 6px; }
+@supports (corner-shape: bevel) {
+  html[data-neo-theme] .ant-select-dropdown.ant-select-dropdown {
+    border-radius: var(--neo-cut-sm) 0 var(--neo-cut-sm) 0;
+    corner-shape: bevel;
+  }
+}
+
+/* ============================== Message ============================== */
+html[data-neo-theme] .ant-message {
+  font-family: var(--neo-font-family);
+}
+html[data-neo-theme] .ant-message .ant-message-notice .ant-message-notice-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  color: var(--neo-fg);
+  background: #101010;
+  border: 1px solid var(--neo-line);
+  border-radius: 0;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.68), 0 0 24px var(--neo-accent-faint);
+  font-family: var(--neo-font-family);
+  font-size: 12px;
+  line-height: 1.5;
+}
+html[data-neo-theme] .ant-message .ant-message-notice .ant-message-notice-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--neo-accent);
+  font-size: 14px;
+}
+html[data-neo-theme] .ant-message .ant-message-notice .ant-message-notice-icon-success {
+  color: var(--neo-ok);
+}
+html[data-neo-theme] .ant-message .ant-message-notice .ant-message-notice-icon-warning {
+  color: var(--neo-warn);
+}
+html[data-neo-theme] .ant-message .ant-message-notice .ant-message-notice-icon-error {
+  color: #ff6b63;
+}
+html[data-neo-theme] .ant-message .ant-message-notice .ant-message-notice-title {
+  color: var(--neo-fg);
+  font-family: var(--neo-font-family);
+  font-size: 12px;
+  line-height: 1.5;
+}
+@supports (corner-shape: bevel) {
+  html[data-neo-theme] .ant-message .ant-message-notice .ant-message-notice-wrapper {
+    border-radius: 4px 0 4px 0;
+    corner-shape: bevel;
+  }
+}
+
+/* ============================== Notification ============================== */
+html[data-neo-theme] .ant-notification .ant-notification-notice {
+  padding: 16px 18px;
+  color: var(--neo-fg);
+  background: #101010;
+  border: 1px solid var(--neo-line);
+  border-radius: 0;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72), 0 0 28px var(--neo-accent-faint);
+  font-family: var(--neo-font-family);
+}
+html[data-neo-theme] .ant-notification .ant-notification-notice .ant-notification-notice-title {
+  color: var(--neo-fg);
+  font-size: 13px;
+  font-weight: 600;
+}
+html[data-neo-theme] .ant-notification .ant-notification-notice .ant-notification-notice-description {
+  color: var(--neo-fg-muted);
+  font-size: 12px;
+}
+@supports (corner-shape: bevel) {
+  html[data-neo-theme] .ant-notification .ant-notification-notice {
+    border-radius: var(--neo-cut-sm) 0 var(--neo-cut-sm) 0;
+    corner-shape: bevel;
+  }
+}

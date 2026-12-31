@@ -1,0 +1,63 @@
+/* NeoDesign / HUD theme — base layer.
+   Variables are written to <html> by NeoThemeProvider so portal content inherits them too. */
+
+html[data-neo-theme] {
+  background: var(--neo-bg-0);
+  color-scheme: dark;
+  accent-color: var(--neo-accent);
+  caret-color: var(--neo-accent);
+  scrollbar-color: var(--neo-line) transparent;
+  scrollbar-width: thin;
+}
+
+html[data-neo-theme] body {
+  margin: 0;
+  background: var(--neo-bg-0);
+  color: var(--neo-fg);
+  font-family: var(--neo-font-family);
+  font-size: var(--neo-text-sm);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.neo-theme-root {
+  color: var(--neo-fg);
+  font-family: var(--neo-font-family);
+  font-size: var(--neo-text-sm);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
+}
+
+.neo-theme-root *,
+.neo-theme-root *::before,
+.neo-theme-root *::after {
+  box-sizing: border-box;
+}
+
+html[data-neo-theme] ::selection {
+  background: var(--neo-accent);
+  color: var(--neo-accent-fg);
+}
+
+html[data-neo-theme] ::-webkit-scrollbar { width: 8px; height: 8px; }
+html[data-neo-theme] ::-webkit-scrollbar-track { background: transparent; }
+html[data-neo-theme] ::-webkit-scrollbar-thumb {
+  background: var(--neo-line);
+  border: 2px solid var(--neo-bg-0);
+  border-radius: 0;
+}
+html[data-neo-theme] ::-webkit-scrollbar-thumb:hover { background: var(--neo-line-strong); }
+
+/* Shared micro-label utility available to consumers of the theme. */
+html[data-neo-theme] .neo-micro {
+  color: var(--neo-fg-faint);
+  font-size: var(--neo-text-2xs);
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
