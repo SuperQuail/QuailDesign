@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import type { ThemeDefinition } from '@neodesign/theme';
+import type { ThemeDefinition } from 'quail-design';
 import { IconDiamond } from '../components/Icons';
 
 export interface HeroProps {
@@ -109,10 +109,10 @@ export function Hero({ theme, themeIndex, themeCount }: HeroProps) {
   return (
     <section className="hero" aria-labelledby="page-title">
       <div className="hero__copy">
-        <p className="hero__eyebrow"><IconDiamond aria-hidden="true" /> NeoDesign / HUD theme system for Ant Design</p>
+        <p className="hero__eyebrow"><IconDiamond aria-hidden="true" /> NeoDesign / Theme system for Ant Design</p>
         <h1 id="page-title" className="hero__title">Components</h1>
         <p className="hero__lede">
-          An instrument-grade HUD skin for Ant Design. <strong>Official tokens first</strong>; bevels, reticles and signal marks where tokens stop.
+          Theme families for Ant Design: the instrument HUD, NeoBot's cool sky workspace and a black-white-grey minimal. <strong>Official tokens first</strong>; skin where tokens stop.
         </p>
 
         <div className="hero__theme-note" aria-live="polite">

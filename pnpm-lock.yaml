@@ -172,7 +172,7 @@ importers:
 
   apps/showcase:
     dependencies:
-      '@neodesign/theme':
+      'quail-design':
         specifier: workspace:*
         version: link:../../packages/theme
       antd:

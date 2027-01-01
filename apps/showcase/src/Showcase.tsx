@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { themeList, type ThemeDefinition } from '@neodesign/theme';
+import { themeGroups, themeList, type ThemeDefinition } from 'quail-design';
 import { BrandMark } from './components/Icons';
 import { ThemeSwitcher } from './components/ThemeSwitcher';
 import { Hero } from './sections/Hero';
@@ -63,7 +63,7 @@ export function Showcase({ theme, themeIndex, themeCount, onThemeChange }: Showc
           <BrandMark size={34} />
           <span className="brand__text">
             <span className="brand__word">NEO<span className="brand__diamond" aria-hidden="true">◆</span>DESIGN</span>
-            <span className="brand__sub">HUD THEME SYSTEM / NS–01</span>
+            <span className="brand__sub">THEME SYSTEM / NS–01</span>
           </span>
         </a>
 
@@ -84,7 +84,7 @@ export function Showcase({ theme, themeIndex, themeCount, onThemeChange }: Showc
           })}
         </nav>
 
-        <ThemeSwitcher themes={themeList} currentId={theme.id} onSelect={onThemeChange} />
+        <ThemeSwitcher groups={themeGroups} themes={themeList} currentId={theme.id} onSelect={onThemeChange} />
       </header>
 
       <main id="main-content" className="page" tabIndex={-1}>
@@ -112,7 +112,7 @@ export function Showcase({ theme, themeIndex, themeCount, onThemeChange }: Showc
             <span>{String(themeCount).padStart(2, '0')} THEMES</span>
           </div>
           <p className="hud-footer__note">
-            Visual language inspired by <a href="https://jshguo-labs.github.io/monohud/" target="_blank" rel="noreferrer">Monohud</a>. Official Ant Design tokens first; hand-cut HUD skin where tokens stop.
+            Visual language inspired by <a href="https://jshguo-labs.github.io/monohud/" target="_blank" rel="noreferrer">Monohud</a>. Official Ant Design tokens first; hand-cut skin where tokens stop.
           </p>
           <div className="hud-footer__keys">
             <span><kbd>1</kbd>–<kbd>{themeCount}</kbd> select theme</span>

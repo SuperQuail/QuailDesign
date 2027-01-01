@@ -46,20 +46,28 @@ try {
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
 
-  let state = await page.evaluate(() => ({ title: document.title, theme: document.documentElement.dataset.neoTheme, font: document.fonts.check('16px "Geist Mono Variable"'), buttons: [...document.querySelectorAll('.theme-btn')].map((b) => b.textContent.trim()), sections: [...document.querySelectorAll('.catalog-section')].length, width: document.documentElement.scrollWidth, viewport: window.innerWidth }));
+  let state = await page.evaluate(() => ({ title: document.title, theme: document.documentElement.dataset.neoTheme, font: document.fonts.check('16px "Geist Mono Variable"'), buttons: [...document.querySelectorAll('.theme-btn')].map((b) => b.textContent.trim()), groups: [...document.querySelectorAll('.theme-group__label')].map((b) => b.textContent.trim()), sections: [...document.querySelectorAll('.catalog-section')].length, width: document.documentElement.scrollWidth, viewport: window.innerWidth }));
   ok(state.theme === 'mono' && state.font && state.title === 'NeoDesign Components — Mono', 'loads offline with Geist Mono and default mono theme');
-  ok(state.buttons.length === 4 && state.sections === 7, 'renders the registered theme deck and all seven component sections');
+  ok(state.buttons.length === 6 && state.sections === 7, 'renders the registered theme deck and all seven component sections');
+  ok(state.groups.join(' / ') === 'NeoDesign HUD / NeoBot / Minimal', 'groups the theme deck into named families');
   ok(state.width === state.viewport, 'desktop layout has no horizontal overflow');
 
-  const expected = { mono: '#f2f2f2', sodium: '#fcb52c', ion: '#63e7d4', ember: '#ff7c49' };
-  for (const [id, hex] of Object.entries(expected)) {
+  const expected = {
+    mono: { accent: '#f2f2f2', name: 'Mono', ok: '#6fe79f' },
+    sodium: { accent: '#fcb52c', name: 'Sodium', ok: '#6fe79f' },
+    ion: { accent: '#63e7d4', name: 'Ion', ok: '#6fe79f' },
+    ember: { accent: '#ff7c49', name: 'Ember', ok: '#6fe79f' },
+    neobot: { accent: '#0369a1', name: 'NeoBot', ok: '#2c7552' },
+    minimal: { accent: '#111111', name: 'Minimal', ok: '#2e6b4f' },
+  };
+  for (const [id, meta] of Object.entries(expected)) {
     await page.locator('.theme-btn', { hasText: new RegExp(id, 'i') }).click();
     await page.waitForTimeout(320);
     state = await page.evaluate(() => ({ theme: document.documentElement.dataset.neoTheme, title: document.title, rootAccent: getComputedStyle(document.documentElement).getPropertyValue('--neo-accent').trim(), primaryBg: getComputedStyle(document.querySelector('.ant-btn-color-primary.ant-btn-variant-solid')).backgroundColor, okSignal: getComputedStyle(document.documentElement).getPropertyValue('--neo-ok').trim(), pressed: [...document.querySelectorAll('.theme-btn[aria-pressed=true]')].map((b) => b.textContent.trim()) }));
-    const [r, g, b] = hex.match(/\w\w/g).map((part) => parseInt(part, 16));
-    ok(state.theme === id && state.rootAccent === hex && state.title.endsWith('— ' + id[0].toUpperCase() + id.slice(1)), 'theme button switches to ' + id);
+    const [r, g, b] = meta.accent.match(/\w\w/g).map((part) => parseInt(part, 16));
+    ok(state.theme === id && state.rootAccent === meta.accent && state.title.endsWith('— ' + meta.name), 'theme button switches to ' + id);
     ok(state.primaryBg === 'rgb(' + [r, g, b].join(', ') + ')', id + ' drives real Ant Design primary tokens');
-    ok(state.okSignal === '#6fe79f' && state.pressed.length === 1, id + ' keeps status signals semantic and picker state exclusive');
+    ok(state.okSignal === meta.ok && state.pressed.length === 1, id + ' keeps status signals semantic and picker state exclusive');
   }
 
   await page.keyboard.press(']');
@@ -166,7 +174,7 @@ try {
   await mobile.evaluate(() => document.fonts.ready);
   await mobile.waitForTimeout(500);
   state = await mobile.evaluate(() => ({ width: document.documentElement.scrollWidth, viewport: window.innerWidth, buttons: document.querySelectorAll('.theme-btn').length, titleRight: Math.max(...[...document.querySelectorAll('.hero__title')].map((el) => el.getBoundingClientRect().right)), switchVisible: document.querySelector('.theme-switch')?.getBoundingClientRect().width > 0 }));
-  ok(state.width === state.viewport && state.buttons === 4 && state.titleRight <= state.viewport && state.switchVisible, '390px viewport fits without horizontal overflow and keeps the theme deck visible');
+  ok(state.width === state.viewport && state.buttons === 6 && state.titleRight <= state.viewport && state.switchVisible, '390px viewport fits without horizontal overflow and keeps the theme deck visible');
   await mobile.locator('.theme-btn', { hasText: /ion/i }).click();
   await mobile.waitForTimeout(320);
   state = await mobile.evaluate(() => ({ theme: document.documentElement.dataset.neoTheme, primaryBg: getComputedStyle(document.querySelector('.ant-btn-color-primary.ant-btn-variant-solid')).backgroundColor }));

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { App as AntdApp } from 'antd';
-import { NeoThemeProvider, defaultThemeId, getTheme, themeList, themeMap } from '@neodesign/theme';
+import { NeoThemeProvider, defaultThemeId, getTheme, themeList, themeMap } from 'quail-design';
 import { HudBackdrop } from './components/HudBackdrop';
 import { Showcase } from './Showcase';
 
@@ -69,9 +69,9 @@ export function ShowcaseApp() {
   }, []);
 
   return (
-    <NeoThemeProvider theme={theme} className="nd-shell">
+    <NeoThemeProvider theme={theme} className={'nd-shell nd-shell--' + theme.mode}>
       <AntdApp className="nd-app" message={{ top: 78, maxCount: 3 }}>
-        <HudBackdrop accent={theme.preview.accent} />
+        <HudBackdrop accent={theme.preview.accent} mode={theme.mode} />
         <Showcase
           theme={theme}
           themeIndex={Math.max(0, themeList.findIndex((item) => item.id === theme.id))}

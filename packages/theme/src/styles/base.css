@@ -3,7 +3,7 @@
 
 html[data-neo-theme] {
   background: var(--neo-bg-0);
-  color-scheme: dark;
+  color-scheme: var(--neo-color-scheme, dark);
   accent-color: var(--neo-accent);
   caret-color: var(--neo-accent);
   scrollbar-color: var(--neo-line) transparent;
@@ -30,7 +30,7 @@ html[data-neo-theme] body {
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color-scheme: dark;
+  color-scheme: var(--neo-color-scheme, dark);
 }
 
 .neo-theme-root *,

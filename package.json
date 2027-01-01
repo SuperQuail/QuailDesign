@@ -5,8 +5,8 @@
   "description": "NeoDesign — a sci-fi HUD theme library for React + Ant Design, inspired by Monohud.",
   "packageManager": "pnpm@12.15.0",
   "scripts": {
-    "dev": "pnpm --filter @neodesign/theme build && pnpm --filter @neodesign/showcase dev",
-    "build": "pnpm --filter @neodesign/theme build && pnpm --filter @neodesign/showcase build",
+    "dev": "pnpm --filter quail-design build && pnpm --filter @neodesign/showcase dev",
+    "build": "pnpm --filter quail-design build && pnpm --filter @neodesign/showcase build",
     "typecheck": "pnpm -r --if-present run typecheck",
     "test": "pnpm -r --if-present run test",
     "verify": "node scripts/verify-standalone.mjs"

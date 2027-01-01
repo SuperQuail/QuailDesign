@@ -1,9 +1,5 @@
 /* NeoDesign showcase shell — an original HUD gallery built on the theme package. */
 
-:root {
-  color-scheme: dark;
-}
-
 html[data-neo-theme] {
   scroll-behavior: smooth;
   scroll-padding-top: 92px;
@@ -87,9 +83,9 @@ button:focus-visible {
   position: absolute;
   inset: -18%;
   background:
-    radial-gradient(ellipse 34% 28% at 26% 28%, rgba(238, 238, 238, 0.055), transparent 70%),
+    radial-gradient(ellipse 34% 28% at 26% 28%, rgb(var(--neo-ink-rgb) / 0.055), transparent 70%),
     radial-gradient(ellipse 32% 36% at 78% 20%, var(--neo-accent-faint), transparent 74%),
-    radial-gradient(ellipse 36% 30% at 58% 78%, rgba(238, 238, 238, 0.03), transparent 72%);
+    radial-gradient(ellipse 36% 30% at 58% 78%, rgb(var(--neo-ink-rgb) / 0.03), transparent 72%);
   filter: blur(26px);
   opacity: 0.9;
 }
@@ -97,8 +93,8 @@ button:focus-visible {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(238, 238, 238, 0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(238, 238, 238, 0.028) 1px, transparent 1px);
+    linear-gradient(rgb(var(--neo-ink-rgb) / 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--neo-ink-rgb) / 0.028) 1px, transparent 1px);
   background-size: 88px 88px;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 70%, transparent 96%);
   mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 70%, transparent 96%);
@@ -112,14 +108,14 @@ button:focus-visible {
   height: 114vh;
   border-radius: 50%;
   background: radial-gradient(ellipse at 38% 0%, #a6a6a6 0%, #5f5f5f 1.6%, #323232 7%, #171717 24%, #090909 46%, #030303 66%);
-  box-shadow: 0 -2px 60px rgba(238, 238, 238, 0.1), 0 -22px 140px var(--neo-accent-faint);
+  box-shadow: 0 -2px 60px rgb(var(--neo-ink-rgb) / 0.1), 0 -22px 140px var(--neo-accent-faint);
   opacity: 0.46;
   transform: rotate(-7deg);
 }
 .hud-backdrop__scanlines {
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 3px);
+  background: repeating-linear-gradient(0deg, rgb(var(--neo-highlight-rgb) / 0.03) 0, rgb(var(--neo-highlight-rgb) / 0.03) 1px, transparent 1px, transparent 3px);
   opacity: 0.24;
   mix-blend-mode: soft-light;
 }
@@ -128,6 +124,23 @@ button:focus-visible {
   inset: 0;
   background: radial-gradient(ellipse at 50% 44%, transparent 42%, rgba(0, 0, 0, 0.6) 100%);
 }
+
+/* Light families swap the night-sky backdrop for a quiet paper field. */
+.nd-shell--light .hud-backdrop {
+  background:
+    radial-gradient(ellipse 85% 60% at 68% 8%, color-mix(in srgb, var(--neo-accent) 7%, var(--neo-bg-0)) 0%, transparent 64%),
+    radial-gradient(ellipse 80% 65% at 22% 38%, var(--neo-bg-1) 0%, transparent 72%),
+    linear-gradient(180deg, var(--neo-bg-0) 0%, var(--neo-bg-0) 46%, var(--neo-bg-0) 100%);
+}
+.nd-shell--light .hud-backdrop__stars { opacity: 0.5; }
+.nd-shell--light .hud-backdrop__nebula { opacity: 0.5; }
+.nd-shell--light .hud-backdrop__planet {
+  opacity: 0.1;
+  background: radial-gradient(ellipse at 38% 0%, var(--neo-line-soft) 0%, var(--neo-bg-0) 60%);
+  box-shadow: 0 -2px 60px rgb(var(--neo-ink-rgb) / 0.06), 0 -22px 140px var(--neo-accent-faint);
+}
+.nd-shell--light .hud-backdrop__scanlines { opacity: 0.1; }
+.nd-shell--light .hud-backdrop__vignette { display: none; }
 
 /* ============================== Top bar ============================== */
 .hud-topbar {
@@ -139,7 +152,7 @@ button:focus-visible {
   gap: 22px;
   min-height: 64px;
   padding: 10px clamp(16px, 2.5vw, 34px);
-  background: linear-gradient(180deg, rgba(4, 4, 4, 0.985) 0%, rgba(4, 4, 4, 0.94) 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--neo-bg-0) 98.5%, transparent) 0%, color-mix(in srgb, var(--neo-bg-0) 94%, transparent) 100%);
   border-bottom: 1px solid var(--neo-line-soft);
   backdrop-filter: blur(16px) saturate(118%);
   -webkit-backdrop-filter: blur(16px) saturate(118%);
@@ -177,7 +190,7 @@ button:focus-visible {
   gap: 3px;
 }
 .brand__word {
-  color: #f6f6f6;
+  color: var(--neo-fg-strong);
   font-size: 17px;
   font-weight: 700;
   line-height: 1;
@@ -246,10 +259,10 @@ button:focus-visible {
 }
 .hud-nav__link:hover {
   color: var(--neo-fg);
-  background: rgba(255, 255, 255, 0.035);
+  background: rgb(var(--neo-highlight-rgb) / 0.035);
 }
 .hud-nav__link.is-active {
-  color: #ffffff;
+  color: var(--neo-fg-strong);
 }
 .hud-nav__link.is-active::after {
   opacity: 1;
@@ -266,23 +279,42 @@ button:focus-visible {
 .theme-switch {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex: none;
   margin-inline-start: auto;
 }
-.theme-switch__label {
+.theme-switch__groups {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.theme-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+}
+.theme-group + .theme-group {
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--neo-line-soft);
+}
+.theme-group__label {
   color: var(--neo-fg-faint);
-  font-size: 9.5px;
+  font-size: 7.5px;
   font-weight: 500;
   letter-spacing: 0.16em;
+  line-height: 1;
   text-transform: uppercase;
+  white-space: nowrap;
+  padding-inline-start: 3px;
 }
-.theme-switch__options {
+.theme-group__options {
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
   padding: 3px;
-  background: rgba(8, 8, 8, 0.72);
+  background: color-mix(in srgb, var(--neo-bg-1) 72%, transparent);
   border: 1px solid var(--neo-line-soft);
   border-radius: 0;
 }
@@ -311,7 +343,7 @@ button:focus-visible {
 }
 .theme-btn:hover {
   color: var(--neo-fg);
-  background: rgba(255, 255, 255, 0.045);
+  background: rgb(var(--neo-highlight-rgb) / 0.045);
   border-color: var(--neo-line-soft);
 }
 .theme-btn[aria-pressed="true"] {
@@ -350,7 +382,7 @@ button:focus-visible {
   outline-offset: 3px;
 }
 @supports (corner-shape: bevel) {
-  .theme-switch__options {
+  .theme-group__options {
     border-radius: 4px 0 4px 0;
     corner-shape: bevel;
   }
@@ -395,13 +427,13 @@ button:focus-visible {
 }
 .hero__title {
   margin: 0;
-  color: #f5f5f5;
+  color: var(--neo-fg-strong);
   font-family: var(--neo-font-family);
   font-size: clamp(2.8rem, 7vw, 5.4rem);
   font-weight: 650;
   line-height: 0.96;
   letter-spacing: -0.06em;
-  text-shadow: 0 0 48px rgba(255, 255, 255, 0.06);
+  text-shadow: 0 0 48px rgb(var(--neo-highlight-rgb) / 0.06);
 }
 .hero__lede {
   max-width: 52ch;
@@ -507,25 +539,25 @@ button:focus-visible {
 }
 .signal-core__orbit {
   fill: none;
-  stroke: rgba(238, 238, 238, 0.12);
+  stroke: rgb(var(--neo-ink-rgb) / 0.12);
   stroke-width: 1;
 }
 .signal-core__orbit--outer {
-  stroke: rgba(238, 238, 238, 0.2);
+  stroke: rgb(var(--neo-ink-rgb) / 0.2);
   stroke-dasharray: 1.5 6;
 }
 .signal-core__crosshair path {
   fill: none;
-  stroke: rgba(238, 238, 238, 0.09);
+  stroke: rgb(var(--neo-ink-rgb) / 0.09);
   stroke-width: 1;
   stroke-dasharray: 2 7;
 }
 .signal-core__ticks line {
-  stroke: rgba(238, 238, 238, 0.24);
+  stroke: rgb(var(--neo-ink-rgb) / 0.24);
   stroke-width: 1;
 }
 .signal-core__ticks line.is-major {
-  stroke: rgba(238, 238, 238, 0.62);
+  stroke: rgb(var(--neo-ink-rgb) / 0.62);
   stroke-width: 1.2;
 }
 .signal-core__bearings text {
@@ -561,7 +593,7 @@ button:focus-visible {
   opacity: 0.62;
 }
 .signal-core__hub path {
-  fill: rgba(3, 3, 3, 0.72);
+  fill: color-mix(in srgb, var(--neo-bg-0) 72%, transparent);
   stroke: var(--neo-accent);
   stroke-width: 1.2;
   filter: drop-shadow(0 0 8px var(--neo-accent-dim));
@@ -585,7 +617,7 @@ button:focus-visible {
   width: 55%;
   aspect-ratio: 1;
   text-align: center;
-  background: radial-gradient(closest-side, rgba(3, 3, 3, 0.97) 0%, rgba(3, 3, 3, 0.93) 42%, rgba(3, 3, 3, 0.5) 68%, transparent 82%);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--neo-bg-0) 97%, transparent) 0%, color-mix(in srgb, var(--neo-bg-0) 93%, transparent) 42%, color-mix(in srgb, var(--neo-bg-0) 50%, transparent) 68%, transparent 82%);
   border-radius: 50%;
 }
 .signal-core__index {
@@ -684,7 +716,7 @@ button:focus-visible {
 }
 .section-head__title {
   margin: 0;
-  color: #f5f5f5;
+  color: var(--neo-fg-strong);
   font-family: var(--neo-font-family);
   font-size: 22px;
   font-weight: 600;
@@ -879,7 +911,7 @@ button:focus-visible {
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
-  color: #ff6b63;
+  color: var(--neo-danger-text);
   background: color-mix(in srgb, var(--neo-danger) 7%, transparent);
   border: 1px solid color-mix(in srgb, var(--neo-danger) 34%, transparent);
   font-size: 9.5px;
@@ -945,7 +977,7 @@ button:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 .readout-row__value.is-alert {
-  color: #ff6b63;
+  color: var(--neo-danger-text);
 }
 .readout-row__value.is-ok {
   color: var(--neo-ok);
@@ -1000,10 +1032,10 @@ button:focus-visible {
 }
 .gauge--danger .gauge__value,
 .gauge--danger .ant-progress-indicator {
-  color: #ff7a73;
+  color: var(--neo-danger-text-hover);
 }
 .gauge--danger .ant-progress-circle-path {
-  filter: drop-shadow(0 0 6px rgba(255, 83, 75, 0.35));
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--neo-danger) 35%, transparent));
 }
 .gauge__label {
   color: var(--neo-fg-faint);
@@ -1080,7 +1112,7 @@ button:focus-visible {
   gap: 18px;
 }
 .nd-table .ant-table-container {
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+  box-shadow: var(--neo-shadow-card);
 }
 .table-system {
   color: var(--neo-fg);
@@ -1118,7 +1150,7 @@ button:focus-visible {
 }
 .foundation-card.ant-card {
   height: 100%;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 20px 40px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--neo-shadow-card);
 }
 .foundation-card.ant-card .ant-card-body {
   padding: 24px;
@@ -1170,8 +1202,8 @@ button:focus-visible {
   width: 28px;
   height: 28px;
   background: var(--chip);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgb(var(--neo-highlight-rgb) / 0.18);
+  box-shadow: inset 0 0 0 1px rgb(var(--neo-ink-rgb) / 0.25);
 }
 .swatch__meta {
   display: flex;
@@ -1200,8 +1232,8 @@ button:focus-visible {
   margin: 0;
   padding: 16px 18px;
   overflow-x: auto;
-  color: #e6e6e6;
-  background: rgba(0, 0, 0, 0.42);
+  color: var(--neo-fg-strong);
+  background: color-mix(in srgb, var(--neo-bg-0) 42%, transparent);
   border: 1px solid var(--neo-line-faint);
   box-shadow: inset 2px 0 0 var(--neo-accent);
   font-family: var(--neo-font-family);
@@ -1229,7 +1261,7 @@ button:focus-visible {
   gap: 7px;
   padding: 4px 8px;
   color: var(--neo-fg-faint);
-  background: rgba(255, 255, 255, 0.018);
+  background: rgb(var(--neo-highlight-rgb) / 0.018);
   border: 1px solid var(--neo-line-faint);
   font-size: 9.5px;
   letter-spacing: 0.03em;
@@ -1263,7 +1295,7 @@ button:focus-visible {
   position: relative;
   z-index: 1;
   margin-top: 24px;
-  background: rgba(3, 3, 3, 0.55);
+  background: color-mix(in srgb, var(--neo-bg-0) 55%, transparent);
   border-top: 1px solid var(--neo-line-soft);
 }
 .hud-footer__inner {
@@ -1330,7 +1362,7 @@ button:focus-visible {
   padding: 0 4px;
   margin-inline: 1px;
   color: var(--neo-fg-muted);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgb(var(--neo-highlight-rgb) / 0.03);
   border: 1px solid var(--neo-line-soft);
   font-family: inherit;
   font-size: 9px;
@@ -1342,7 +1374,29 @@ button:focus-visible {
   .hud-topbar { gap: 14px; }
   .hud-nav { gap: 0; }
   .hud-nav__link { padding-inline: 7px; font-size: 10px; letter-spacing: 0.045em; }
+  .theme-switch__groups { gap: 6px; }
+  .theme-group + .theme-group { padding-inline-start: 6px; }
+  .theme-group__label { display: none; }
   .theme-btn { padding-inline: 8px; gap: 6px; }
+}
+
+@media (max-width: 1500px) {
+  .theme-switch__groups { align-items: center; gap: 8px; }
+  .theme-group { flex-direction: row; align-items: center; gap: 4px; }
+  .theme-group + .theme-group { padding-inline-start: 8px; }
+  .theme-group__label { display: none; }
+  .theme-btn { padding-inline: 7px; gap: 5px; }
+}
+
+@media (max-width: 1460px) {
+  .hud-nav { display: none; }
+}
+
+@media (min-width: 761px) and (max-width: 1460px) {
+  .theme-switch__groups { align-items: flex-end; gap: 10px; }
+  .theme-group { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .theme-group + .theme-group { padding-inline-start: 12px; }
+  .theme-group__label { display: block; }
 }
 
 @media (max-width: 1120px) {
@@ -1374,8 +1428,8 @@ button:focus-visible {
   .brand-mark { width: 28px; height: 28px; }
   .theme-switch { flex: 1 1 auto; min-width: 0; justify-content: flex-end; gap: 0; }
   .theme-switch__label { display: none; }
-  .theme-switch__options { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-  .theme-switch__options::-webkit-scrollbar { display: none; }
+  .theme-switch__groups { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .theme-switch__groups::-webkit-scrollbar { display: none; }
   .theme-btn { height: 28px; padding-inline: 8px; gap: 6px; font-size: 10px; }
   .theme-btn__key { display: none; }
   .page { width: calc(100% - 32px); }
