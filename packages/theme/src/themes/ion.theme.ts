@@ -4,6 +4,7 @@ import { HUD_ACCENTS } from '../tokens';
 export default createHudTheme({
   id: 'ion',
   name: 'Ion',
+  group: 'hud',
   order: 3,
   accent: HUD_ACCENTS.ion,
   tagline: 'Cold teal ionisation.',

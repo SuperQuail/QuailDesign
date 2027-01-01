@@ -1,7 +1,19 @@
 {
-  "name": "@neodesign/theme",
+  "name": "@super-quail/quail-design",
   "version": "0.1.0",
-  "description": "Sci-fi HUD theme for Ant Design 6. Official tokens first, handcrafted HUD skin where tokens stop.",
+  "description": "NeoDesign — HUD, NeoBot and Minimal theme families for React + Ant Design 6. Official tokens first, hand-cut skin where tokens stop.",
+  "keywords": [
+    "antd",
+    "ant-design",
+    "theme",
+    "react",
+    "hud"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SuperQuail/QuailDesign.git",
+    "directory": "packages/theme"
+  },
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -14,6 +26,9 @@
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -24,6 +39,7 @@
   },
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json",
+    "prepack": "pnpm run build",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run"
   },

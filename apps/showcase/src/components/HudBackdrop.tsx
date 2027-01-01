@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { hexToRgb } from '@neodesign/theme';
+import { hexToRgb } from '@super-quail/quail-design';
 
 interface Star {
   x: number;
@@ -24,8 +24,9 @@ function seededRandom(seed: number) {
 }
 
 /** Original canvas starfield for the showcase shell. Decorative, reduced-motion aware, never exported as library UI. */
-export function HudBackdrop({ accent }: { accent: string }) {
+export function HudBackdrop({ accent, mode = 'dark' }: { accent: string; mode?: 'dark' | 'light' }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const neutralRgb = mode === 'light' ? '60, 72, 88' : '238, 238, 238';
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -84,11 +85,11 @@ export function HudBackdrop({ accent }: { accent: string }) {
         const x = reduced ? star.x : ((star.x + time * star.drift + width + 24) % (width + 24)) - 12;
         const alpha = star.alpha * twinkle;
         context.beginPath();
-        context.fillStyle = star.accent ? 'rgba(' + accentColor + ', ' + alpha.toFixed(3) + ')' : 'rgba(238, 238, 238, ' + alpha.toFixed(3) + ')';
+        context.fillStyle = star.accent ? 'rgba(' + accentColor + ', ' + alpha.toFixed(3) + ')' : 'rgba(' + neutralRgb + ', ' + alpha.toFixed(3) + ')';
         context.arc(x, star.y, star.radius, 0, Math.PI * 2);
         context.fill();
         if (star.radius > 1.1) {
-          context.fillStyle = star.accent ? 'rgba(' + accentColor + ', ' + (alpha * 0.12).toFixed(3) + ')' : 'rgba(238, 238, 238, ' + (alpha * 0.12).toFixed(3) + ')';
+          context.fillStyle = star.accent ? 'rgba(' + accentColor + ', ' + (alpha * 0.12).toFixed(3) + ')' : 'rgba(' + neutralRgb + ', ' + (alpha * 0.12).toFixed(3) + ')';
           context.beginPath();
           context.arc(x, star.y, star.radius * 3.2, 0, Math.PI * 2);
           context.fill();
@@ -127,7 +128,7 @@ export function HudBackdrop({ accent }: { accent: string }) {
       window.removeEventListener('resize', resize);
       reducedQuery.removeEventListener('change', onReducedChange);
     };
-  }, [accent]);
+  }, [accent, neutralRgb]);
 
   return (
     <div className="hud-backdrop" aria-hidden="true">

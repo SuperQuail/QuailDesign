@@ -10,7 +10,7 @@ html[data-neo-theme] .ant-btn.ant-btn {
   gap: 8px;
   border-width: 1px;
   border-style: solid;
-  border-radius: 0;
+  border-radius: var(--neo-radius-cut-sm);
   box-shadow: none;
   font-family: var(--neo-font-family);
   font-weight: 600;
@@ -65,7 +65,7 @@ html[data-neo-theme] .ant-btn.ant-btn.ant-btn-color-primary.ant-btn-variant-soli
   background: var(--neo-accent);
   border-color: var(--neo-accent);
   color: var(--neo-accent-fg);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 var(--neo-primary-sheen);
 }
 html[data-neo-theme] .ant-btn.ant-btn.ant-btn-color-primary.ant-btn-variant-solid:not(:disabled):not(.ant-btn-disabled):hover {
   background: var(--neo-accent-hover);
@@ -87,7 +87,7 @@ html[data-neo-theme] .ant-btn.ant-btn.ant-btn-color-default.ant-btn-variant-outl
 html[data-neo-theme] .ant-btn.ant-btn.ant-btn-color-default.ant-btn-variant-outlined:not(:disabled):not(.ant-btn-disabled):hover {
   background: var(--neo-bg-2);
   border-color: var(--neo-line-strong);
-  color: #ffffff;
+  color: var(--neo-fg-strong);
 }
 html[data-neo-theme] .ant-btn.ant-btn.ant-btn-color-default.ant-btn-variant-outlined:not(:disabled):not(.ant-btn-disabled):active {
   background: var(--neo-bg-3);
@@ -98,18 +98,18 @@ html[data-neo-theme] .ant-btn.ant-btn.ant-btn-color-default.ant-btn-variant-outl
 /* Danger outlined — dark tinted hull, hot signal. */
 html[data-neo-theme] .ant-btn.ant-btn.ant-btn-color-dangerous.ant-btn-variant-outlined {
   background: color-mix(in srgb, var(--neo-danger) 10%, var(--neo-bg-1));
-  border-color: color-mix(in srgb, var(--neo-danger) 55%, #171717);
-  color: #ff6b63;
+  border-color: var(--neo-danger-border);
+  color: var(--neo-danger-text);
 }
 html[data-neo-theme] .ant-btn.ant-btn.ant-btn-color-dangerous.ant-btn-variant-outlined:not(:disabled):not(.ant-btn-disabled):hover {
   background: color-mix(in srgb, var(--neo-danger) 18%, var(--neo-bg-1));
   border-color: var(--neo-danger);
-  color: #ff837c;
+  color: var(--neo-danger-text-hover);
 }
 html[data-neo-theme] .ant-btn.ant-btn.ant-btn-color-dangerous.ant-btn-variant-outlined:not(:disabled):not(.ant-btn-disabled):active {
   background: color-mix(in srgb, var(--neo-danger) 24%, var(--neo-bg-1));
   border-color: var(--neo-danger);
-  color: #ff9a94;
+  color: var(--neo-danger-text-active);
 }
 
 /* Danger solid — for destructive confirmation. */
@@ -119,13 +119,13 @@ html[data-neo-theme] .ant-btn.ant-btn.ant-btn-color-dangerous.ant-btn-variant-so
   color: var(--neo-danger-fg);
 }
 html[data-neo-theme] .ant-btn.ant-btn.ant-btn-color-dangerous.ant-btn-variant-solid:not(:disabled):not(.ant-btn-disabled):hover {
-  background: #ff6b63;
-  border-color: #ff6b63;
+  background: var(--neo-danger-hover);
+  border-color: var(--neo-danger-hover);
   color: var(--neo-danger-fg);
 }
 html[data-neo-theme] .ant-btn.ant-btn.ant-btn-color-dangerous.ant-btn-variant-solid:not(:disabled):not(.ant-btn-disabled):active {
-  background: #e54840;
-  border-color: #e54840;
+  background: var(--neo-danger-active);
+  border-color: var(--neo-danger-active);
   color: var(--neo-danger-fg);
 }
 
@@ -137,12 +137,12 @@ html[data-neo-theme] .ant-btn.ant-btn.ant-btn-color-default.ant-btn-variant-text
   box-shadow: none;
 }
 html[data-neo-theme] .ant-btn.ant-btn.ant-btn-color-default.ant-btn-variant-text:not(:disabled):not(.ant-btn-disabled):hover {
-  background: rgba(255, 255, 255, 0.055);
+  background: rgb(var(--neo-highlight-rgb) / 0.055);
   border-color: transparent;
   color: var(--neo-fg);
 }
 html[data-neo-theme] .ant-btn.ant-btn.ant-btn-color-default.ant-btn-variant-text:not(:disabled):not(.ant-btn-disabled):active {
-  background: rgba(255, 255, 255, 0.09);
+  background: rgb(var(--neo-highlight-rgb) / 0.09);
   border-color: transparent;
   color: var(--neo-accent);
 }
@@ -154,7 +154,7 @@ html[data-neo-theme] .ant-btn.ant-btn.ant-btn-color-dangerous.ant-btn-variant-te
 html[data-neo-theme] .ant-btn.ant-btn.ant-btn-color-dangerous.ant-btn-variant-text:not(:disabled):not(.ant-btn-disabled):hover {
   background: color-mix(in srgb, var(--neo-danger) 12%, transparent);
   border-color: transparent;
-  color: #ff837c;
+  color: var(--neo-danger-text-hover);
 }
 
 /* Link buttons */
@@ -179,7 +179,7 @@ html[data-neo-theme] .ant-btn.ant-btn.ant-btn-variant-dashed {
   color: var(--neo-fg);
 }
 html[data-neo-theme] .ant-btn.ant-btn.ant-btn-variant-dashed:not(:disabled):not(.ant-btn-disabled):hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgb(var(--neo-highlight-rgb) / 0.04);
   border-color: var(--neo-accent);
   color: var(--neo-accent);
 }
@@ -187,8 +187,8 @@ html[data-neo-theme] .ant-btn.ant-btn.ant-btn-variant-dashed:not(:disabled):not(
 /* Disabled / loading */
 html[data-neo-theme] .ant-btn.ant-btn:disabled,
 html[data-neo-theme] .ant-btn.ant-btn.ant-btn-disabled {
-  background: #080808;
-  border-color: #2c2c2c;
+  background: var(--neo-bg-disabled);
+  border-color: var(--neo-line-disabled);
   color: var(--neo-fg-disabled);
   box-shadow: none;
   cursor: not-allowed;
@@ -206,12 +206,12 @@ html[data-neo-theme] .ant-btn.ant-btn .ant-btn-loading-icon {
 
 @supports (corner-shape: bevel) {
   html[data-neo-theme] .ant-btn.ant-btn {
-    border-radius: var(--neo-cut-sm) 0 var(--neo-cut-sm) 0;
-    corner-shape: bevel;
+    border-radius: var(--neo-radius-cut-sm);
+    corner-shape: var(--neo-corner-shape);
   }
   html[data-neo-theme] .ant-btn.ant-btn.ant-btn-lg {
-    border-radius: calc(var(--neo-cut-sm) + 2px) 0 calc(var(--neo-cut-sm) + 2px) 0;
-    corner-shape: bevel;
+    border-radius: var(--neo-radius-cut-sm-lg);
+    corner-shape: var(--neo-corner-shape);
   }
 }
 
@@ -223,7 +223,7 @@ html[data-neo-theme] .ant-select.ant-select,
 html[data-neo-theme] .ant-picker.ant-picker {
   background-color: var(--neo-bg-1);
   border: 1px solid var(--neo-line);
-  border-radius: 0;
+  border-radius: var(--neo-radius-cut-sm);
   color: var(--neo-fg);
   box-shadow: none;
   font-family: var(--neo-font-family);
@@ -270,7 +270,7 @@ html[data-neo-theme] .ant-input-number.ant-input-number .ant-input-number-input 
   background: transparent;
 }
 html[data-neo-theme] .ant-input-number.ant-input-number .ant-input-number-actions {
-  border-inline-start: 1px solid rgba(238, 238, 238, 0.1);
+  border-inline-start: 1px solid rgb(var(--neo-ink-rgb) / 0.1);
 }
 html[data-neo-theme] .ant-input-number.ant-input-number .ant-input-number-action {
   color: var(--neo-fg-faint);
@@ -341,8 +341,8 @@ html[data-neo-theme] .ant-input-affix-wrapper.ant-input-affix-wrapper-disabled,
 html[data-neo-theme] .ant-input-number.ant-input-number-disabled,
 html[data-neo-theme] .ant-select.ant-select-disabled,
 html[data-neo-theme] .ant-picker.ant-picker-disabled {
-  background-color: #080808;
-  border-color: #2c2c2c;
+  background-color: var(--neo-bg-disabled);
+  border-color: var(--neo-line-disabled);
   color: var(--neo-fg-disabled);
   box-shadow: none;
   cursor: not-allowed;
@@ -358,8 +358,8 @@ html[data-neo-theme] .ant-input.ant-input-disabled::placeholder {
   html[data-neo-theme] .ant-input-number.ant-input-number,
   html[data-neo-theme] .ant-select.ant-select,
   html[data-neo-theme] .ant-picker.ant-picker {
-    border-radius: var(--neo-cut-sm) 0 var(--neo-cut-sm) 0;
-    corner-shape: bevel;
+    border-radius: var(--neo-radius-cut-sm);
+    corner-shape: var(--neo-corner-shape);
   }
   html[data-neo-theme] .ant-input-affix-wrapper.ant-input-affix-wrapper > .ant-input.ant-input {
     border-radius: 0;
@@ -386,7 +386,7 @@ html[data-neo-theme] .ant-checkbox.ant-checkbox {
   height: 16px;
   background-color: var(--neo-bg-1);
   border: 1px solid var(--neo-line);
-  border-radius: 0;
+  border-radius: var(--neo-radius-xs);
   transition: background-color var(--neo-dur-fast) ease, border-color var(--neo-dur-fast) ease, box-shadow var(--neo-dur-fast) ease;
 }
 html[data-neo-theme] .ant-checkbox.ant-checkbox::after {
@@ -423,18 +423,18 @@ html[data-neo-theme] .ant-checkbox.ant-checkbox-indeterminate::after {
 }
 html[data-neo-theme] .ant-checkbox.ant-checkbox-checked.ant-checkbox-disabled,
 html[data-neo-theme] .ant-checkbox-wrapper-disabled .ant-checkbox-checked {
-  background-color: #343434;
-  border-color: #343434;
+  background-color: var(--neo-checkbox-disabled-bg);
+  border-color: var(--neo-checkbox-disabled-bg);
   box-shadow: none;
 }
 html[data-neo-theme] .ant-checkbox.ant-checkbox-checked.ant-checkbox-disabled::after,
 html[data-neo-theme] .ant-checkbox-wrapper-disabled .ant-checkbox-checked::after {
-  border-color: #777777;
+  border-color: var(--neo-checkbox-disabled-mark);
 }
 html[data-neo-theme] .ant-checkbox.ant-checkbox-disabled,
 html[data-neo-theme] .ant-checkbox-wrapper-disabled .ant-checkbox {
-  background-color: #080808;
-  border-color: #2c2c2c;
+  background-color: var(--neo-bg-disabled);
+  border-color: var(--neo-line-disabled);
   box-shadow: none;
 }
 html[data-neo-theme] .ant-checkbox-wrapper.ant-checkbox-wrapper-disabled {
@@ -470,14 +470,14 @@ html[data-neo-theme] .ant-radio.ant-radio {
   height: 14px;
   background: var(--neo-bg-1);
   border: 1px solid var(--neo-line);
-  border-radius: 0;
-  transform: rotate(45deg);
+  border-radius: var(--neo-radio-radius);
+  transform: var(--neo-radio-transform);
   transition: border-color var(--neo-dur-fast) ease, background-color var(--neo-dur-fast) ease, box-shadow var(--neo-dur-fast) ease;
 }
 html[data-neo-theme] .ant-radio.ant-radio::after {
   width: 6px;
   height: 6px;
-  border-radius: 0;
+  border-radius: var(--neo-radio-dot-radius);
   background: var(--neo-accent);
 }
 html[data-neo-theme] .ant-radio.ant-radio-checked {
@@ -489,7 +489,7 @@ html[data-neo-theme] .ant-radio-checked.ant-radio-checked::after {
   width: 6px;
   height: 6px;
   background: var(--neo-accent);
-  border-radius: 0;
+  border-radius: var(--neo-radio-dot-radius);
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
 }
@@ -503,8 +503,8 @@ html[data-neo-theme] .ant-radio-wrapper.ant-radio-wrapper:hover .ant-radio-check
 }
 html[data-neo-theme] .ant-radio.ant-radio-disabled,
 html[data-neo-theme] .ant-radio-checked.ant-radio-disabled {
-  background: #080808;
-  border-color: #343434;
+  background: var(--neo-bg-disabled);
+  border-color: var(--neo-checkbox-disabled-bg);
   box-shadow: none;
 }
 html[data-neo-theme] .ant-radio-disabled.ant-radio-disabled::after {
@@ -520,8 +520,8 @@ html[data-neo-theme] .ant-radio.ant-radio:has(.ant-radio-input:focus-visible) {
 
 @supports (corner-shape: bevel) {
   html[data-neo-theme] .ant-checkbox.ant-checkbox {
-    border-radius: 3px 0 3px 0;
-    corner-shape: bevel;
+    border-radius: var(--neo-radius-xs);
+    corner-shape: var(--neo-corner-shape);
   }
 }
 
@@ -538,7 +538,7 @@ html[data-neo-theme] .ant-switch.ant-switch {
   line-height: 22px;
   background: transparent;
   border: 1px solid var(--neo-line);
-  border-radius: 0;
+  border-radius: var(--neo-radius-switch);
   box-shadow: none;
   overflow: visible;
   transition: background-color var(--neo-dur-med) var(--neo-ease-snap), border-color var(--neo-dur-med) ease, box-shadow var(--neo-dur-med) ease;
@@ -582,7 +582,7 @@ html[data-neo-theme] .ant-switch.ant-switch.ant-switch-checked .ant-switch-inner
   width: 16px;
   height: 4px;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--neo-bar-radius);
   background: var(--neo-accent-fg);
 }
 html[data-neo-theme] .ant-switch.ant-switch:not(.ant-switch-disabled):not(.ant-switch-checked):hover {
@@ -620,25 +620,25 @@ html[data-neo-theme] .ant-switch.ant-switch.ant-switch-small.ant-switch-checked 
 }
 @supports (corner-shape: bevel) {
   html[data-neo-theme] .ant-switch.ant-switch {
-    border-radius: 4px 0 4px 0;
-    corner-shape: bevel;
+    border-radius: var(--neo-radius-switch);
+    corner-shape: var(--neo-corner-shape);
   }
 }
 
 /* ============================== Slider ============================== */
 html[data-neo-theme] .ant-slider.ant-slider .ant-slider-rail {
   height: 2px;
-  background-color: rgba(238, 238, 238, 0.16);
-  background-image: repeating-linear-gradient(90deg, rgba(238, 238, 238, 0.36) 0 1px, transparent 1px 6px);
-  border-radius: 0;
+  background-color: rgb(var(--neo-ink-rgb) / 0.16);
+  background-image: var(--neo-slider-rail-image);
+  border-radius: var(--neo-bar-radius);
 }
 html[data-neo-theme] .ant-slider.ant-slider .ant-slider-track {
   height: 2px;
   background-color: var(--neo-accent);
-  border-radius: 0;
+  border-radius: var(--neo-bar-radius);
 }
 html[data-neo-theme] .ant-slider.ant-slider:hover .ant-slider-rail {
-  background-color: rgba(238, 238, 238, 0.18);
+  background-color: rgb(var(--neo-ink-rgb) / 0.18);
 }
 html[data-neo-theme] .ant-slider.ant-slider:hover .ant-slider-track {
   background-color: var(--neo-accent-hover);
@@ -650,9 +650,9 @@ html[data-neo-theme] .ant-slider.ant-slider .ant-slider-handle::after {
   top: 50%;
   inset-block-start: 50%;
   inset-inline-start: 50%;
-  width: 8px;
-  height: 18px;
-  border-radius: 1px;
+  width: var(--neo-slider-handle-width);
+  height: var(--neo-slider-handle-height);
+  border-radius: var(--neo-slider-handle-radius);
   background: var(--neo-bg-1);
   box-shadow: 0 0 0 1px var(--neo-accent), 0 0 10px var(--neo-accent-dim);
   transform: translate(-50%, -50%);
@@ -664,8 +664,8 @@ html[data-neo-theme] .ant-slider.ant-slider .ant-slider-handle:focus-visible::af
   top: 50%;
   inset-block-start: 50%;
   inset-inline-start: 50%;
-  width: 8px;
-  height: 18px;
+  width: var(--neo-slider-handle-width);
+  height: var(--neo-slider-handle-height);
   background: var(--neo-accent);
   box-shadow: 0 0 0 1px var(--neo-accent), 0 0 16px var(--neo-accent-line);
   outline: none;
@@ -685,7 +685,7 @@ html[data-neo-theme] .ant-slider.ant-slider-disabled {
   opacity: 0.55;
 }
 html[data-neo-theme] .ant-slider.ant-slider-disabled .ant-slider-handle::after {
-  box-shadow: 0 0 0 1px #4c4c4c;
+  box-shadow: 0 0 0 1px var(--neo-line-disabled);
   background: var(--neo-bg-2);
 }
 

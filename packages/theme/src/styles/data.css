@@ -38,6 +38,7 @@ html[data-neo-theme] .ant-tabs.ant-tabs .ant-tabs-tab-btn {
 html[data-neo-theme] .ant-tabs.ant-tabs .ant-tabs-tab-btn::before {
   counter-increment: neo-tab;
   content: counter(neo-tab, decimal-leading-zero);
+  display: var(--neo-tab-counter-display);
   margin-inline-end: 10px;
   color: var(--neo-fg-faint);
   font-size: 10px;
@@ -53,10 +54,10 @@ html[data-neo-theme] .ant-tabs.ant-tabs .ant-tabs-tab:hover .ant-tabs-tab-btn::b
   opacity: 1;
 }
 html[data-neo-theme] .ant-tabs.ant-tabs .ant-tabs-tab.ant-tabs-tab-active {
-  color: #ffffff;
+  color: var(--neo-fg-strong);
 }
 html[data-neo-theme] .ant-tabs.ant-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
-  color: #ffffff;
+  color: var(--neo-fg-strong);
   text-shadow: 0 0 16px var(--neo-accent-dim);
 }
 html[data-neo-theme] .ant-tabs.ant-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn::before {
@@ -95,11 +96,11 @@ html[data-neo-theme] .ant-card.ant-card {
   position: relative;
   overflow: hidden;
   background-color: var(--neo-bg-1);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0.008) 42%, rgba(255, 255, 255, 0) 100%);
+  background-image: var(--neo-card-sheen);
   border: 1px solid var(--neo-line-soft);
-  border-radius: 0;
+  border-radius: var(--neo-radius-card);
   color: var(--neo-fg);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 18px 36px rgba(0, 0, 0, 0.22);
+  box-shadow: var(--neo-shadow-card);
   font-family: var(--neo-font-family);
 }
 html[data-neo-theme] .ant-card.ant-card .ant-card-head {
@@ -111,16 +112,16 @@ html[data-neo-theme] .ant-card.ant-card .ant-card-head {
 }
 html[data-neo-theme] .ant-card.ant-card .ant-card-head-title {
   color: var(--neo-fg);
-  font-size: 12px;
+  font-size: var(--neo-card-title-size);
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: var(--neo-card-title-tracking);
+  text-transform: var(--neo-card-title-transform);
 }
 html[data-neo-theme] .ant-card.ant-card .ant-card-extra {
   color: var(--neo-fg-faint);
   font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: var(--neo-card-extra-tracking);
+  text-transform: var(--neo-card-extra-transform);
 }
 html[data-neo-theme] .ant-card.ant-card .ant-card-body {
   padding: 24px;
@@ -143,8 +144,8 @@ html[data-neo-theme] .ant-card.ant-card .ant-card-actions > li > span:hover {
 }
 @supports (corner-shape: bevel) {
   html[data-neo-theme] .ant-card.ant-card {
-    border-radius: var(--neo-cut-md) 0 var(--neo-cut-md) 0;
-    corner-shape: bevel;
+    border-radius: var(--neo-radius-card);
+    corner-shape: var(--neo-corner-shape);
   }
 }
 
@@ -157,18 +158,18 @@ html[data-neo-theme] .ant-table-wrapper .ant-table {
 html[data-neo-theme] .ant-table-wrapper .ant-table-container {
   background: var(--neo-bg-1);
   border: 1px solid var(--neo-line-soft);
-  border-radius: 0;
+  border-radius: var(--neo-radius-card);
 }
 html[data-neo-theme] .ant-table-wrapper .ant-table-thead > tr > th.ant-table-cell {
   padding: 11px 16px;
   color: var(--neo-fg-muted);
-  background: rgba(255, 255, 255, 0.032);
+  background: rgb(var(--neo-highlight-rgb) / 0.032);
   border-bottom: 1px solid var(--neo-line-soft);
   font-family: var(--neo-font-family);
-  font-size: 10.5px;
+  font-size: var(--neo-table-head-size);
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: var(--neo-table-head-tracking);
+  text-transform: var(--neo-table-head-transform);
   white-space: nowrap;
 }
 html[data-neo-theme] .ant-table-wrapper .ant-table-thead > tr > th.ant-table-cell::before {
@@ -178,13 +179,13 @@ html[data-neo-theme] .ant-table-wrapper .ant-table-tbody > tr > td.ant-table-cel
   padding: 12px 16px;
   color: var(--neo-fg);
   background: transparent;
-  border-bottom: 1px solid rgba(238, 238, 238, 0.08);
+  border-bottom: 1px solid rgb(var(--neo-ink-rgb) / 0.08);
   font-family: var(--neo-font-family);
   font-size: 13px;
   line-height: 1.5;
 }
 html[data-neo-theme] .ant-table-wrapper .ant-table-tbody > tr.ant-table-row:hover > td.ant-table-cell {
-  background: rgba(255, 255, 255, 0.035);
+  background: rgb(var(--neo-highlight-rgb) / 0.035);
 }
 html[data-neo-theme] .ant-table-wrapper .ant-table-tbody > tr.ant-table-row-selected > td.ant-table-cell {
   background: var(--neo-accent-faint);
@@ -210,25 +211,25 @@ html[data-neo-theme] .ant-table-wrapper .ant-table-pagination.ant-pagination {
 }
 @supports (corner-shape: bevel) {
   html[data-neo-theme] .ant-table-wrapper .ant-table-container {
-    border-radius: var(--neo-cut-md) 0 var(--neo-cut-md) 0;
-    corner-shape: bevel;
+    border-radius: var(--neo-radius-card);
+    corner-shape: var(--neo-corner-shape);
     overflow: hidden;
   }
 }
 
 /* ============================== Progress ============================== */
 html[data-neo-theme] .ant-progress.ant-progress-line .ant-progress-rail {
-  height: 12px !important;
+  height: var(--neo-progress-height) !important;
   overflow: hidden;
-  background-color: rgba(238, 238, 238, 0.16);
-  background-image: repeating-linear-gradient(90deg, transparent 0 5px, var(--neo-bg-1) 5px 7px);
-  border-radius: 0;
+  background-color: rgb(var(--neo-ink-rgb) / 0.16);
+  background-image: var(--neo-progress-rail-image);
+  border-radius: var(--neo-bar-radius);
 }
 html[data-neo-theme] .ant-progress.ant-progress-line .ant-progress-track {
   height: 100% !important;
   min-width: 0;
-  background-image: repeating-linear-gradient(90deg, transparent 0 5px, var(--neo-bg-1) 5px 7px);
-  border-radius: 0;
+  background-image: var(--neo-progress-track-image);
+  border-radius: var(--neo-bar-radius);
 }
 html[data-neo-theme] .ant-progress.ant-progress-line .ant-progress-indicator {
   color: var(--neo-fg);
@@ -240,10 +241,10 @@ html[data-neo-theme] .ant-progress.ant-progress-line .ant-progress-body {
   gap: 12px;
 }
 html[data-neo-theme] .ant-progress.ant-progress-circle .ant-progress-circle-rail {
-  stroke: rgba(238, 238, 238, 0.14);
+  stroke: rgb(var(--neo-ink-rgb) / 0.14);
 }
 html[data-neo-theme] .ant-progress.ant-progress-circle .ant-progress-circle-path {
-  filter: drop-shadow(0 0 5px var(--neo-accent-dim));
+  filter: var(--neo-progress-glow);
 }
 html[data-neo-theme] .ant-progress.ant-progress-circle .ant-progress-indicator {
   color: var(--neo-fg);
@@ -260,15 +261,15 @@ html[data-neo-theme] .ant-tag.ant-tag {
   margin-inline-end: 0;
   padding: 2px 8px;
   color: var(--neo-fg-muted);
-  background: rgba(255, 255, 255, 0.035);
+  background: rgb(var(--neo-highlight-rgb) / 0.035);
   border: 1px solid var(--neo-line);
-  border-radius: 0;
+  border-radius: var(--neo-radius-xs);
   font-family: var(--neo-font-family);
-  font-size: 10px;
+  font-size: var(--neo-tag-size);
   font-weight: 500;
   line-height: 1.55;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: var(--neo-tag-tracking);
+  text-transform: var(--neo-tag-transform);
 }
 html[data-neo-theme] .ant-tag.ant-tag.ant-tag-success {
   color: var(--neo-ok);
@@ -286,7 +287,7 @@ html[data-neo-theme] .ant-tag.ant-tag.ant-tag-warning {
   border-color: color-mix(in srgb, var(--neo-warn) 46%, transparent);
 }
 html[data-neo-theme] .ant-tag.ant-tag.ant-tag-error {
-  color: #ff6b63;
+  color: var(--neo-danger-text);
   background: color-mix(in srgb, var(--neo-danger) 10%, transparent);
   border-color: color-mix(in srgb, var(--neo-danger) 48%, transparent);
 }
@@ -299,8 +300,8 @@ html[data-neo-theme] .ant-tag.ant-tag .ant-tag-close-icon {
 }
 @supports (corner-shape: bevel) {
   html[data-neo-theme] .ant-tag.ant-tag {
-    border-radius: 3px 0 3px 0;
-    corner-shape: bevel;
+    border-radius: var(--neo-radius-xs);
+    corner-shape: var(--neo-corner-shape);
   }
 }
 
@@ -309,9 +310,9 @@ html[data-neo-theme] .ant-alert.ant-alert {
   align-items: flex-start;
   padding: 12px 16px;
   color: var(--neo-fg);
-  background: rgba(255, 255, 255, 0.035);
+  background: rgb(var(--neo-highlight-rgb) / 0.035);
   border: 1px solid var(--neo-line-soft);
-  border-radius: 0;
+  border-radius: var(--neo-radius-cut-sm);
   font-family: var(--neo-font-family);
 }
 html[data-neo-theme] .ant-alert.ant-alert .ant-alert-icon {
@@ -337,8 +338,8 @@ html[data-neo-theme] .ant-alert.ant-alert.ant-alert-success {
 }
 html[data-neo-theme] .ant-alert.ant-alert.ant-alert-info {
   color: var(--neo-info);
-  background: rgba(238, 238, 238, 0.04);
-  border-color: rgba(238, 238, 238, 0.2);
+  background: rgb(var(--neo-ink-rgb) / 0.04);
+  border-color: rgb(var(--neo-ink-rgb) / 0.2);
 }
 html[data-neo-theme] .ant-alert.ant-alert.ant-alert-warning {
   color: var(--neo-warn);
@@ -346,7 +347,7 @@ html[data-neo-theme] .ant-alert.ant-alert.ant-alert-warning {
   border-color: color-mix(in srgb, var(--neo-warn) 38%, transparent);
 }
 html[data-neo-theme] .ant-alert.ant-alert.ant-alert-error {
-  color: #ff6b63;
+  color: var(--neo-danger-text);
   background: color-mix(in srgb, var(--neo-danger) 8%, transparent);
   border-color: color-mix(in srgb, var(--neo-danger) 40%, transparent);
 }
@@ -355,8 +356,8 @@ html[data-neo-theme] .ant-alert.ant-alert .ant-alert-close-icon {
 }
 @supports (corner-shape: bevel) {
   html[data-neo-theme] .ant-alert.ant-alert {
-    border-radius: var(--neo-cut-sm) 0 var(--neo-cut-sm) 0;
-    corner-shape: bevel;
+    border-radius: var(--neo-radius-cut-sm);
+    corner-shape: var(--neo-corner-shape);
   }
 }
 
@@ -374,7 +375,7 @@ html[data-neo-theme] .ant-pagination.ant-pagination .ant-pagination-next {
   line-height: 32px;
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 0;
+  border-radius: var(--neo-radius-sm);
   transition: background-color var(--neo-dur-fast) ease, border-color var(--neo-dur-fast) ease;
 }
 html[data-neo-theme] .ant-pagination.ant-pagination .ant-pagination-item a {
@@ -384,7 +385,7 @@ html[data-neo-theme] .ant-pagination.ant-pagination .ant-pagination-item a {
   transition: color var(--neo-dur-fast) ease;
 }
 html[data-neo-theme] .ant-pagination.ant-pagination .ant-pagination-item:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgb(var(--neo-highlight-rgb) / 0.04);
   border-color: var(--neo-line-soft);
 }
 html[data-neo-theme] .ant-pagination.ant-pagination .ant-pagination-item:hover a {
@@ -407,13 +408,13 @@ html[data-neo-theme] .ant-pagination.ant-pagination .ant-pagination-item-link {
   color: var(--neo-fg-faint);
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 0;
+  border-radius: var(--neo-radius-sm);
   transition: background-color var(--neo-dur-fast) ease, border-color var(--neo-dur-fast) ease, color var(--neo-dur-fast) ease;
 }
 html[data-neo-theme] .ant-pagination.ant-pagination .ant-pagination-prev:not(.ant-pagination-disabled) .ant-pagination-item-link:hover,
 html[data-neo-theme] .ant-pagination.ant-pagination .ant-pagination-next:not(.ant-pagination-disabled) .ant-pagination-item-link:hover {
   color: var(--neo-accent);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgb(var(--neo-highlight-rgb) / 0.04);
   border-color: var(--neo-line-soft);
 }
 html[data-neo-theme] .ant-pagination.ant-pagination .ant-pagination-disabled .ant-pagination-item-link {
@@ -426,7 +427,7 @@ html[data-neo-theme] .ant-pagination.ant-pagination .ant-pagination-options .ant
 @supports (corner-shape: bevel) {
   html[data-neo-theme] .ant-pagination.ant-pagination .ant-pagination-item,
   html[data-neo-theme] .ant-pagination.ant-pagination .ant-pagination-item-link {
-    border-radius: 4px 0 4px 0;
-    corner-shape: bevel;
+    border-radius: var(--neo-radius-sm);
+    corner-shape: var(--neo-corner-shape);
   }
 }

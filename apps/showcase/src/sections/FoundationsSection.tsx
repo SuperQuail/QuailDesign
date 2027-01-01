@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { Card } from 'antd';
-import { themeList, type ThemeDefinition } from '@neodesign/theme';
+import { themeList, type ThemeDefinition } from '@super-quail/quail-design';
 import { Section } from '../components/Section';
 
 export interface FoundationsSectionProps {
@@ -22,8 +22,8 @@ const SWATCHES: Array<{ label: string; variable: string }> = [
 
 export function FoundationsSection({ theme, themeIndex }: FoundationsSectionProps) {
   const usage = [
-    "import '@neodesign/theme/styles.css';",
-    "import { NeoThemeProvider } from '@neodesign/theme';",
+    "import '@super-quail/quail-design/styles.css';",
+    "import { NeoThemeProvider } from '@super-quail/quail-design';",
     '',
     '<NeoThemeProvider theme="' + theme.id + '">',
     '  <App />',
@@ -64,7 +64,7 @@ export function FoundationsSection({ theme, themeIndex }: FoundationsSectionProp
         <Card
           className="foundation-card foundation-card--recipe"
           title="Quick start"
-          extra="TOKENS + HUD SKIN"
+          extra="TOKENS + SKIN"
         >
           <pre className="code-block" aria-label="Usage example"><code>{usage}</code></pre>
           <div className="registry-line">

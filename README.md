@@ -11,19 +11,19 @@ NeoDesign 把 [Monohud](https://jshguo-labs.github.io/monohud/) 的单色驾驶�
 
 ## 现在有什么
 
-- **4 套内置主题**：`mono`（默认纯黑白）、`sodium`（琥珀）、`ion`（青色）、`ember`（余烬橙红）。切换只改强调信号，状态色保持语义独立。
-- **自动主题注册表**：在 `packages/theme/src/themes/` 放一个 `*.theme.ts`，主题按钮、快捷键、库注册表、Foundations 清单与单文件导出自动更新。
+- **6 套内置主题，3 个主题组**：`NeoDesign HUD` 组保留 `mono`（默认纯黑白）、`sodium`（琥珀）、`ion`（青色）、`ember`（余烬橙红）；`NeoBot` 组是从本机 NeoBot 面板提取的冷白天蓝皮肤；`Minimal` 组是黑白灰简约主题。切换只改强调信号，状态色保持语义独立。
+- **自动主题注册表**：在 `packages/theme/src/themes/` 放一个 `*.theme.ts`，主题按钮、分组、快捷键、库注册表、Foundations 清单与单文件导出自动更新。
 - **高保真 HUD 皮肤**：Button、Input、InputNumber、Select、Checkbox、Radio、Switch、Slider、Form、Tabs、Card、Table、Pagination、Modal、Tooltip、Dropdown/Menu、Alert、Progress（线/环/仪表盘）、Tag、message。
 - **官方 token 打底**：颜色、字体、圆角、控件高度、阴影、动效与组件状态都先走 `ConfigProvider` 的 `theme`；其余组件至少继承暗色 token 层。
 - **可分享的 Components 展示页**：原创的星点、行星弧、信号扫描仪与 HUD 外壳；支持按钮点击、数字键 `1`–`4`、`[` `]` 循环切换、URL `?theme=ion` 与 `localStorage` 记忆。
 - **离线单文件**：Geist Mono 字体子集、Ant Design 运行时、主题 CSS/JS 全部内联，不依赖任何外部资源。
-- **可验证**：9 条 Vitest 单元测试（注册表、Provider、token 完整性、对比度）；39 条 Playwright 离线检查（主题切换、键盘、hover/focus、表单校验、浮层、分页、移动端、减少动效）。
+- **可验证**：10 条 Vitest 单元测试（注册表、主题分组、Provider、token 完整性、对比度）；46 条 Playwright 离线检查（主题切换、分组、键盘、hover/focus、表单校验、浮层、分页、移动端、减少动效）。
 
 ## 立即看展示页
 
 直接用 Chrome / Edge 打开 [NeoDesign-Showcase.html](artifacts/NeoDesign-Showcase.html)。
 
-- 顶部 **Theme** 按钮组：点击切换当前仓库注册的主题；数字角标是快捷键。
+- 顶部主题按钮按家族分组：`NeoDesign HUD` / `NeoBot` / `Minimal`；数字角标是快捷键。
 - 键盘：`1`–`9` 直选主题，`[` / `]` 前后循环；在输入框打字时快捷键自动让位。
 - 分享链接带上主题：`NeoDesign-Showcase.html?theme=sodium`。
 - 鼠标悬停或键盘聚焦按钮可看到 **lock-on 角括号**；表单支持真实校验、Select 可展开、Modal/Tooltip/Dropdown/message 都是真实 antd 交互。
@@ -46,11 +46,11 @@ pnpm verify              # 用本机 Chrome/Edge 离线验收独立 HTML（39 ch
 
 ## 在 React + antd 应用中使用
 
-主题包目前是 workspace 包 `@neodesign/theme@0.1.0`，尚未发布到 npm；发布前执行 `pnpm --filter @neodesign/theme build`，将 `packages/theme/dist` 一起发布即可。
+主题包是 workspace 包 `@super-quail/quail-design@0.1.0`；发布前执行 `pnpm --filter @super-quail/quail-design build`，将 `packages/theme/dist` 一起发布即可。
 
 ```tsx
-import '@neodesign/theme/styles.css';
-import { NeoThemeProvider } from '@neodesign/theme';
+import '@super-quail/quail-design/styles.css';
+import { NeoThemeProvider } from '@super-quail/quail-design';
 
 export function App() {
   return (
@@ -63,13 +63,13 @@ export function App() {
 
 - `theme` 接受已注册主题 id，或一份自定义 `ThemeDefinition`；缺省为当前排序第一的主题（`mono`）。
 - 需要动态换肤时把 state 传给 `theme` 即可；Provider 会重新计算 `ConfigProvider` token，并把 `--neo-*` 变量临时写到 `<html>`，卸载时恢复。写到根元素是为了让 Modal、Select 下拉、Tooltip、message 等 portal 浮层也继承主题。
-- `NeoThemeProvider` 接收 `className` / `style`；也导出 `ThemeDefinition`、`themeList`、`themeMap`、`getTheme`、`resolveTheme`、`getThemeManifest`、`createHudTheme`、`HUD_PALETTE`、`HUD_ACCENTS`、`makeHudVars` 等。
+- `NeoThemeProvider` 接收 `className` / `style`；也导出 `ThemeDefinition`、`themeList`、`themeMap`、`themeGroups`、`getTheme`、`resolveTheme`、`getThemeManifest`、`createHudTheme`、`createFlatTheme`、`HUD_PALETTE`、`HUD_ACCENTS`、`makeHudVars` 等。
 
 只想要官方 token、不需要切角/角括号 HUD 皮肤时，可以直接取主题的 `antd` 配置：
 
 ```tsx
 import { ConfigProvider } from 'antd';
-import { getTheme } from '@neodesign/theme';
+import { getTheme } from '@super-quail/quail-design';
 
 <ConfigProvider theme={getTheme('sodium').antd}>...</ConfigProvider>;
 ```
@@ -80,11 +80,12 @@ import { getTheme } from '@neodesign/theme';
 
 ```text
 NeoDesign/
-├─ packages/theme/                 # 可发布的主题包 @neodesign/theme
+├─ packages/theme/                 # 可发布的主题包 @super-quail/quail-design
 │  ├─ src/
 │  │  ├─ types.ts                  # ThemeDefinition 等类型
 │  │  ├─ tokens.ts                 # 色板、强调色、字体、--neo-* 变量
-│  │  ├─ createHudTheme.ts         # 官方 antd token + 组件 token 模板
+│  │  ├─ createHudTheme.ts         # 深色 HUD 主题模板
+│  │  ├─ createFlatTheme.ts        # 浅色圆角主题模板（NeoBot / Minimal 共用）
 │  │  ├─ themes/*.theme.ts         # 每个主题一个文件；自动发现
 │  │  ├─ registry.ts               # import.meta.glob 自动注册 / 排序 / 校验
 │  │  ├─ provider.tsx              # NeoThemeProvider
@@ -112,6 +113,7 @@ import { createHudTheme } from '../createHudTheme';
 export default createHudTheme({
   id: 'aurora',
   name: 'Aurora',
+  group: 'hud',
   order: 5,
   tagline: 'A brief polar perturbation.',
   description: 'A violet signal over the same monochrome hull.',
@@ -125,14 +127,16 @@ export default createHudTheme({
 });
 ```
 
-3. `pnpm dev` 下 Vite 直接读取主题包源码，新文件会立刻成为第 5 个主题按钮；生产环境执行 `pnpm build` 后，它自动进入注册表、快捷键、Foundations 清单与独立 HTML。
-4. 若要一套完全不同的甲板而不仅是换强调色，可直接 `export default` 一个满足 `ThemeDefinition` 的对象：提供 `id / name / tagline / description / order / mode / preview / antd / vars`。
+3. `pnpm dev` 下 Vite 直接读取主题包源码，新文件会立刻成为新的主题按钮；生产环境执行 `pnpm build` 后，它自动进入注册表、分组、快捷键、Foundations 清单与独立 HTML。
+4. 若要一套完全不同的甲板而不仅是换强调色，可直接 `export default` 一个满足 `ThemeDefinition` 的对象：提供 `id / name / group / tagline / description / order / mode / preview / antd / vars`。
 
 说明：
 
 - `order` 决定展示顺序，数值越小越靠前；缺省主题就是排序后的第一个。
+- `group` 决定所属家族（内置 `hud` / `neobot` / `minimal`，注册表导出为 `themeGroups`）；同组主题在主题切换器里聚在一起，分组顺序取该组首个主题的 `order`。
+- 浅色、无切角的新主题用 `createFlatTheme`（传入 `palette`、`radii`、`fontFamily`、`shadows`、`accent`、`group`），它复用同一份样式表并把切角、括号、菱形单选等 HUD 装饰关掉。
 - 强调色需同时给出 `accent` / `accentFg` 等配对；`pnpm test` 会自动对新注册主题做对比度门槛检查（信号色与正文组合至少 WCAG AA，正文甲板至少 7:1）。
-- 已验证：临时放入第 5 个 `aurora.theme.ts` 后，构建产物自动出现 `Aurora5` 按钮、正确驱动 antd 主色并在 Foundations 列出文件名；验证后已移除，当前仓库保留 4 个主题。
+- 已验证：临时放入第 5 个 `aurora.theme.ts` 后，构建产物自动出现 `Aurora5` 按钮、正确驱动 antd 主色并在 Foundations 列出文件名；验证后已移除，当前仓库保留 6 个主题、3 个分组。
 
 ## 设计如何落成
 
@@ -169,10 +173,10 @@ export default createHudTheme({
 ## 质量与验证记录
 
 - `pnpm typecheck`：主题包与展示页均通过。
-- `pnpm test`：Vitest 9 条通过；覆盖主题自动发现、缺失主题报错、Provider SSR 输出、token 完整性、状态色语义与 WCAG 对比度。
-- `pnpm verify`：**39 条检查通过**，直接以 `file://` 打开独立 HTML，覆盖：
+- `pnpm test`：Vitest 10 条通过；覆盖主题自动发现、主题分组、缺失主题报错、Provider SSR 输出、token 完整性、状态色语义与 WCAG 对比度。
+- `pnpm verify`：**46 条检查通过**，直接以 `file://` 打开独立 HTML，覆盖：
   - 离线加载、字体就绪、默认 mono；
-  - 四套主题按钮切换、强调 token 驱动真实 antd 主按钮、状态色保持独立；
+  - 六套主题（三个分组）切换、强调 token 驱动真实 antd 主按钮、状态色保持独立；NeoBot / Minimal 浅色主题同样通过 HUD 皮肤渲染；
   - `]`、数字键与输入框内不误触发的快捷键行为；
   - 按钮 hover/focus 角括号；Tabs 切换；会真实更新的 Select；必填校验红框与错误文案；成功提交的 message；
   - Dropdown、Tooltip、Modal 的 portal 样式与开关；三类 message；Table 分页真实换页；

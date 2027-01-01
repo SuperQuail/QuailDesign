@@ -10,7 +10,7 @@
     "preview": "vite preview --host 127.0.0.1 --port 4173"
   },
   "dependencies": {
-    "@neodesign/theme": "workspace:*",
+    "@super-quail/quail-design": "workspace:*",
     "antd": "6.7.5",
     "react": "19.3.1",
     "react-dom": "19.3.1"

@@ -9,6 +9,8 @@ export interface HudThemeOptions {
   tagline: string;
   description: string;
   order: number;
+  /** Theme family id, defaults to the NeoDesign HUD family. */
+  group?: string;
   accent: HudAccent;
 }
 
@@ -389,6 +391,7 @@ export function createHudTheme(options: HudThemeOptions): ThemeDefinition {
     tagline: options.tagline,
     description: options.description,
     order: options.order,
+    group: options.group ?? 'hud',
     mode: 'dark',
     preview: {
       canvas: p.bg0,

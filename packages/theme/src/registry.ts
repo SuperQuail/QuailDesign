@@ -8,6 +8,9 @@ function validate(theme: ThemeDefinition): void {
   if (!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(theme.id)) {
     throw new Error('[neodesign] Theme id must be lowercase kebab-case, received: ' + theme.id);
   }
+  if (!theme.group || !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(theme.group)) {
+    throw new Error('[neodesign] Theme ' + theme.id + ' needs a lowercase kebab-case group.');
+  }
   if (!theme.name.trim()) throw new Error('[neodesign] Theme ' + theme.id + ' needs a display name.');
   if (!theme.antd || !theme.vars) throw new Error('[neodesign] Theme ' + theme.id + ' is missing antd config or CSS vars.');
 }
@@ -35,6 +38,42 @@ export const themes = themeMap;
 
 export const defaultThemeId: string = themeList[0]?.id ?? 'mono';
 
+/** Human-readable labels for the built-in families; unknown groups fall back to their id. */
+const GROUP_NAMES: Readonly<Record<string, string>> = {
+  hud: 'NeoDesign HUD',
+  neobot: 'NeoBot',
+  minimal: 'Minimal',
+};
+
+export interface ThemeGroup {
+  id: string;
+  name: string;
+  themes: readonly ThemeDefinition[];
+}
+
+const groupOrder: string[] = [];
+const groupBuckets = new Map<string, ThemeDefinition[]>();
+for (const theme of themeList) {
+  let bucket = groupBuckets.get(theme.group);
+  if (!bucket) {
+    bucket = [];
+    groupBuckets.set(theme.group, bucket);
+    groupOrder.push(theme.group);
+  }
+  bucket.push(theme);
+}
+
+/** Themes bucketed by family, in the order their first theme appears in `themeList`. */
+export const themeGroups: readonly ThemeGroup[] = Object.freeze(
+  groupOrder.map((id) =>
+    Object.freeze({
+      id,
+      name: GROUP_NAMES[id] ?? id,
+      themes: Object.freeze(groupBuckets.get(id) ?? []),
+    }),
+  ),
+);
+
 export function getTheme(id: string): ThemeDefinition {
   const theme = themeMap[id];
   if (!theme) {
@@ -57,6 +96,7 @@ export function getThemeManifest() {
     tagline: theme.tagline,
     description: theme.description,
     order: theme.order,
+    group: theme.group,
     mode: theme.mode,
     preview: theme.preview,
   }));

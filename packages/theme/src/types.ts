@@ -25,11 +25,13 @@ export interface ThemeDefinition {
   description: string;
   /** Ascending gallery order; lower comes first. */
   order: number;
+  /** Theme family id. Themes sharing a group are presented together in pickers. */
+  group: string;
   mode: ThemeMode;
   preview: ThemePreview;
   /** Official Ant Design 6 theme configuration passed to ConfigProvider. */
   antd: ThemeConfig;
-  /** CSS custom properties consumed by @neodesign/theme/styles.css. */
+  /** CSS custom properties consumed by @super-quail/quail-design/styles.css. */
   vars: Record<string, string>;
 }
 
