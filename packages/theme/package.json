@@ -1,5 +1,5 @@
 {
-  "name": "@super-quail/quail-design",
+  "name": "quail-design",
   "version": "0.1.0",
   "description": "NeoDesign — HUD, NeoBot and Minimal theme families for React + Ant Design 6. Official tokens first, hand-cut skin where tokens stop.",
   "keywords": [
@@ -26,9 +26,6 @@
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "publishConfig": {
-    "access": "public"
-  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

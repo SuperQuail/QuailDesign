@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import type { ThemeDefinition, ThemeGroup } from '@super-quail/quail-design';
+import type { ThemeDefinition, ThemeGroup } from 'quail-design';
 
 export interface ThemeSwitcherProps {
   groups: readonly ThemeGroup[];

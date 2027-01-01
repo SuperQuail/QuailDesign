@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { themeGroups, themeList, type ThemeDefinition } from '@super-quail/quail-design';
+import { themeGroups, themeList, type ThemeDefinition } from 'quail-design';
 import { BrandMark } from './components/Icons';
 import { ThemeSwitcher } from './components/ThemeSwitcher';
 import { Hero } from './sections/Hero';

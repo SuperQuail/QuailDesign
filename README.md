@@ -46,11 +46,11 @@ pnpm verify              # 用本机 Chrome/Edge 离线验收独立 HTML（39 ch
 
 ## 在 React + antd 应用中使用
 
-主题包是 workspace 包 `@super-quail/quail-design@0.1.0`；发布前执行 `pnpm --filter @super-quail/quail-design build`，将 `packages/theme/dist` 一起发布即可。
+主题包是 workspace 包 `quail-design@0.1.0`；发布前执行 `pnpm --filter quail-design build`，将 `packages/theme/dist` 一起发布即可。
 
 ```tsx
-import '@super-quail/quail-design/styles.css';
-import { NeoThemeProvider } from '@super-quail/quail-design';
+import 'quail-design/styles.css';
+import { NeoThemeProvider } from 'quail-design';
 
 export function App() {
   return (
@@ -69,7 +69,7 @@ export function App() {
 
 ```tsx
 import { ConfigProvider } from 'antd';
-import { getTheme } from '@super-quail/quail-design';
+import { getTheme } from 'quail-design';
 
 <ConfigProvider theme={getTheme('sodium').antd}>...</ConfigProvider>;
 ```
@@ -80,7 +80,7 @@ import { getTheme } from '@super-quail/quail-design';
 
 ```text
 NeoDesign/
-├─ packages/theme/                 # 可发布的主题包 @super-quail/quail-design
+├─ packages/theme/                 # 可发布的主题包 quail-design
 │  ├─ src/
 │  │  ├─ types.ts                  # ThemeDefinition 等类型
 │  │  ├─ tokens.ts                 # 色板、强调色、字体、--neo-* 变量

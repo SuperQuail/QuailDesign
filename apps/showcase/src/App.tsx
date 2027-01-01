@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { App as AntdApp } from 'antd';
-import { NeoThemeProvider, defaultThemeId, getTheme, themeList, themeMap } from '@super-quail/quail-design';
+import { NeoThemeProvider, defaultThemeId, getTheme, themeList, themeMap } from 'quail-design';
 import { HudBackdrop } from './components/HudBackdrop';
 import { Showcase } from './Showcase';
 

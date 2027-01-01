@@ -172,7 +172,7 @@ importers:
 
   apps/showcase:
     dependencies:
-      '@super-quail/quail-design':
+      'quail-design':
         specifier: workspace:*
         version: link:../../packages/theme
       antd:

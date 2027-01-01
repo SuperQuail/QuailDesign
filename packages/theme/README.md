@@ -1,12 +1,12 @@
-# @super-quail/quail-design
+# quail-design
 
 NeoDesign 的 Ant Design 6 科幻 HUD 主题包。官方主题 token 优先，手工 HUD 皮肤只补足 token 表达不了的切角、角括号焦点、菱形/条环状态标记与分段读数。
 
 ## 使用
 
 ```tsx
-import '@super-quail/quail-design/styles.css';
-import { NeoThemeProvider } from '@super-quail/quail-design';
+import 'quail-design/styles.css';
+import { NeoThemeProvider } from 'quail-design';
 
 export function App() {
   return (
@@ -27,7 +27,7 @@ export function App() {
 
 ```tsx
 import { ConfigProvider } from 'antd';
-import { getTheme } from '@super-quail/quail-design';
+import { getTheme } from 'quail-design';
 
 <ConfigProvider theme={getTheme('sodium').antd}>...</ConfigProvider>;
 ```

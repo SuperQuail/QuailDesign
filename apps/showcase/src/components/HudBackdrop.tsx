@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { hexToRgb } from '@super-quail/quail-design';
+import { hexToRgb } from 'quail-design';
 
 interface Star {
   x: number;

@@ -39,8 +39,8 @@ export default defineConfig(({ command }) => ({
   // Production builds consume the built package through its normal exports.
   resolve: command === 'serve' ? {
     alias: [
-      { find: /^@super-quail\/quail-design\/styles\.css$/, replacement: themeStyles },
-      { find: /^@super-quail\/quail-design$/, replacement: themeSource },
+      { find: /^quail-design\/styles\.css$/, replacement: themeStyles },
+      { find: /^quail-design$/, replacement: themeSource },
     ],
   } : undefined,
   build: {

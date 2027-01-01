@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@super-quail/quail-design/styles.css';
+import 'quail-design/styles.css';
 import './showcase.css';
 import { ShowcaseApp } from './App';
 

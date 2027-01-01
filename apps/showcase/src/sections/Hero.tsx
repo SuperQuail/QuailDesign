@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import type { ThemeDefinition } from '@super-quail/quail-design';
+import type { ThemeDefinition } from 'quail-design';
 import { IconDiamond } from '../components/Icons';
 
 export interface HeroProps {

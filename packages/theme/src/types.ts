@@ -31,7 +31,7 @@ export interface ThemeDefinition {
   preview: ThemePreview;
   /** Official Ant Design 6 theme configuration passed to ConfigProvider. */
   antd: ThemeConfig;
-  /** CSS custom properties consumed by @super-quail/quail-design/styles.css. */
+  /** CSS custom properties consumed by quail-design/styles.css. */
   vars: Record<string, string>;
 }
 

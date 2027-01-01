@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { Card } from 'antd';
-import { themeList, type ThemeDefinition } from '@super-quail/quail-design';
+import { themeList, type ThemeDefinition } from 'quail-design';
 import { Section } from '../components/Section';
 
 export interface FoundationsSectionProps {
@@ -22,8 +22,8 @@ const SWATCHES: Array<{ label: string; variable: string }> = [
 
 export function FoundationsSection({ theme, themeIndex }: FoundationsSectionProps) {
   const usage = [
-    "import '@super-quail/quail-design/styles.css';",
-    "import { NeoThemeProvider } from '@super-quail/quail-design';",
+    "import 'quail-design/styles.css';",
+    "import { NeoThemeProvider } from 'quail-design';",
     '',
     '<NeoThemeProvider theme="' + theme.id + '">',
     '  <App />',
