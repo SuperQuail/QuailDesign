@@ -1,6 +1,12 @@
 # quail-design
 
-NeoDesign 的 Ant Design 6 科幻 HUD 主题包。官方主题 token 优先，手工 HUD 皮肤只补足 token 表达不了的切角、角括号焦点、菱形/条环状态标记与分段读数。
+NeoDesign 的 React + Ant Design 6 主题包，内置 HUD、NeoBot、Minimal 三个主题家族。官方主题 token 优先，手工皮肤只补足 token 表达不了的切角、角括号焦点、菱形/条环状态标记与分段读数。
+
+```bash
+pnpm add quail-design antd react react-dom
+```
+
+需要 `antd ^6.0.0`、`react` / `react-dom >=18`；包只提供 ESM。
 
 ## 使用
 

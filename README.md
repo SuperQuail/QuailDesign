@@ -46,7 +46,11 @@ pnpm verify              # 用本机 Chrome/Edge 离线验收独立 HTML（39 ch
 
 ## 在 React + antd 应用中使用
 
-主题包是 workspace 包 `quail-design@0.1.0`；发布前执行 `pnpm --filter quail-design build`，将 `packages/theme/dist` 一起发布即可。
+已发布到 npm：`quail-design@0.1.0`（peer：`antd ^6.0.0`、`react` / `react-dom >=18`，仅支持 ESM）。
+
+```bash
+pnpm add quail-design antd react react-dom
+```
 
 ```tsx
 import 'quail-design/styles.css';
